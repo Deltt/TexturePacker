@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texture Packer - RGBA Channel Compositor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Top Banner Ad -->
+        <div class="ad-placeholder ad-top-banner ad-leaderboard" data-size="728x90"></div>
+        
+        <div class="container">
+            <header>
+                <h1><span class="highlight">Deltt's</span> Texture Packer</h1>
+                <p>Upload images and drag their channels into RGBA slots to create packed textures</p>
+            </header>
+
+            <main>
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <div class="file-input-wrapper">
+                        <label for="imageInput" class="file-label">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Upload Images
+                        </label>
+                        <input type="file" id="imageInput" accept="image/*" multiple>
+                        <span class="file-count">No files selected</span>
+                    </div>
+                </section>
+
+                <!-- Uploaded Images Grid -->
+                <section class="images-section" id="imagesSection" style="display: none;">
+                    <h3>Uploaded Images & Available Channels</h3>
+                    <div class="images-grid" id="imagesGrid">
+                        <!-- Uploaded images with their channels will appear here -->
+                    </div>
+                </section>
+
+                <!-- Channel Slots Section -->
+                <section class="slots-section">
+                    <h3>Output Texture Channels</h3>
+                    <div class="slots-grid">
+                        <!-- Red Slot -->
+                        <div class="channel-slot" data-slot="r">
+                            <div class="slot-header">
+                                <span class="slot-label">Red Channel</span>
+                                <button class="slot-clear" data-slot="r" style="display: none;">×</button>
+                            </div>
+                            <div class="slot-dropzone" data-slot="r">
+                                <div class="slot-placeholder">
+                                    <span class="slot-icon">R</span>
+                                    <p>Drag channel here</p>
+                                </div>
+                                <div class="slot-content" style="display: none;">
+                                    <canvas class="slot-canvas"></canvas>
+                                    <div class="slot-info"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Green Slot -->
+                        <div class="channel-slot" data-slot="g">
+                            <div class="slot-header">
+                                <span class="slot-label">Green Channel</span>
+                                <button class="slot-clear" data-slot="g" style="display: none;">×</button>
+                            </div>
+                            <div class="slot-dropzone" data-slot="g">
+                                <div class="slot-placeholder">
+                                    <span class="slot-icon">G</span>
+                                    <p>Drag channel here</p>
+                                </div>
+                                <div class="slot-content" style="display: none;">
+                                    <canvas class="slot-canvas"></canvas>
+                                    <div class="slot-info"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Blue Slot -->
+                        <div class="channel-slot" data-slot="b">
+                            <div class="slot-header">
+                                <span class="slot-label">Blue Channel</span>
+                                <button class="slot-clear" data-slot="b" style="display: none;">×</button>
+                            </div>
+                            <div class="slot-dropzone" data-slot="b">
+                                <div class="slot-placeholder">
+                                    <span class="slot-icon">B</span>
+                                    <p>Drag channel here</p>
+                                </div>
+                                <div class="slot-content" style="display: none;">
+                                    <canvas class="slot-canvas"></canvas>
+                                    <div class="slot-info"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alpha Slot -->
+                        <div class="channel-slot" data-slot="a">
+                            <div class="slot-header">
+                                <span class="slot-label">Alpha Channel</span>
+                                <button class="slot-clear" data-slot="a" style="display: none;">×</button>
+                            </div>
+                            <div class="slot-dropzone" data-slot="a">
+                                <div class="slot-placeholder">
+                                    <span class="slot-icon">A</span>
+                                    <p>Drag channel here</p>
+                                </div>
+                                <div class="slot-content" style="display: none;">
+                                    <canvas class="slot-canvas"></canvas>
+                                    <div class="slot-info"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- In-Content Ad -->
+                <div class="ad-placeholder ad-in-content ad-rectangle" data-size="300x250" style="margin: 50px auto;"></div>
+
+                <!-- Settings Section -->
+                <section class="settings-section">
+                    <div class="settings-row">
+                        <div class="setting-group">
+                            <label for="outputSize">Output Size:</label>
+                            <select id="outputSize">
+                                <option value="original">Original Size</option>
+                                <option value="4096">4096 × 4096</option>
+                                <option value="2048" selected>2048 × 2048</option>
+                                <option value="1024">1024 × 1024</option>
+                                <option value="512">512 × 512</option>
+                                <option value="256">256 × 256</option>
+                                <option value="128">128 × 128</option>
+                                <option value="64">64 × 64</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label for="outputFormat">Format:</label>
+                            <select id="outputFormat">
+                                <option value="png">PNG (Lossless)</option>
+                                <option value="jpg">JPEG (Compressed)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group" id="qualityGroup" style="display: none;">
+                            <label for="jpegQuality">Quality:</label>
+                            <div class="quality-slider">
+                                <input type="range" id="jpegQuality" min="1" max="100" value="90">
+                                <span class="quality-value">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <section class="action-section">
+                    <button id="packButton" class="btn-primary" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                        Pack Texture
+                    </button>
+                    <button id="clearAllButton" class="btn-secondary" disabled>Clear All</button>
+                </section>
+
+                <!-- Result Section -->
+                <section class="result-section" id="resultSection" style="display: none;">
+                    <h2>Result</h2>
+                    <div class="result-info">
+                        <span id="resultDimensions"></span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="outputCanvas"></canvas>
+                    </div>
+                    
+                    <div class="channel-preview-section">
+                        <label>Preview Channel:</label>
+                        <div class="channel-toggles">
+                            <button class="channel-toggle active" data-view="rgba">RGBA</button>
+                            <button class="channel-toggle" data-view="r">R</button>
+                            <button class="channel-toggle" data-view="g">G</button>
+                            <button class="channel-toggle" data-view="b">B</button>
+                            <button class="channel-toggle" data-view="a">A</button>
+                        </div>
+                    </div>
+                    
+                    <button id="downloadButton" class="btn-download">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Packed Texture
+                    </button>
+                </section>
+                
+                <!-- Bottom Banner Ad -->
+                <div class="ad-placeholder ad-bottom-banner ad-leaderboard" data-size="728x90"></div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Left Sidebar Ad -->
+    <div class="ad-placeholder ad-sidebar ad-sidebar-left" data-size="160x600"></div>
+    
+    <!-- Right Sidebar Ad -->
+    <div class="ad-placeholder ad-sidebar ad-sidebar-right" data-size="160x600"></div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
